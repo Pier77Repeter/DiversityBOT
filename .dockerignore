@@ -1,0 +1,7 @@
+.git
+.github
+node_modules
+**/node_modules
+config.json
+main-config.json
+npm-debug.log*

@@ -59,6 +59,25 @@ This is the biggest coding project i've ever made! It all started as a dream i h
    node index.js
    ```
 
+## Run with Docker
+
+Docker runs this bot in an Alpine Linux container, regardless of whether your Docker host is Windows, macOS, or Linux. Install Docker Desktop or Docker Engine with Docker Compose, then create `config.json` using the configuration example above. Keep this file private; it is mounted at runtime and excluded from the image.
+
+Build the image and start the bot from the project directory:
+
+```bash
+docker compose up --build -d
+```
+
+View the bot logs or stop the container with:
+
+```bash
+docker compose logs -f
+docker compose down
+```
+
+The Compose setup maps port `3000` for the bot's keep-alive server. The bot still requires access to a PostgreSQL database configured by `dbUrl` in `config.json`.
+
 ## Runtime behavior
 
 The startup flow is like:

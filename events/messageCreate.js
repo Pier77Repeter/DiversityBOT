@@ -242,7 +242,11 @@ async function checkRngDrop(client, message, row, unixNow) {
 
   embed.setFooter({ text: message.author.username, iconURL: message.author.avatarURL({ dynamic: true }) }).setTimestamp();
 
-  message.reply({ embeds: [embed] }).catch(msgErrorHandler);
+  message.reply({ embeds: [embed] }).catch((error) => {
+    // we must try our best to let the user know he found something (without going in dms)
+    message.react("🎁").catch(msgErrorHandler);
+    msgErrorHandler(error);
+  });
 }
 
 // this functions contains all the shit for updating user data in db
