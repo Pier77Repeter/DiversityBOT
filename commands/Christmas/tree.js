@@ -22,7 +22,7 @@ module.exports = {
     // getMonth() starts from 0 and goes to 11, month 0 is January and the month 11 is December
     // from my view, the Christmas Season contiues until Epiphany, 6 Januray
     const date = new Date();
-    const isChristmasSeason = date.getMonth() === 11 || (date.getMonth() === 0 && date.getDay() <= 6) ? true : false;
+    const isChristmasSeason = date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 6) ? true : false;
 
     if (!isChristmasSeason) {
       embed.setColor(0xff0000).setTitle("🌨️ Season Is Over").setDescription("The Christmas Season is over, this command will be unavailable until next December");
@@ -61,7 +61,7 @@ module.exports = {
       return;
     }
 
-    if (canBuildTreePeriod) {
+    if (!canBuildTreePeriod) {
       switch (row.tree_level) {
         case 0:
           embed
@@ -239,6 +239,8 @@ module.exports = {
         default:
           break;
       }
+
+      message.reply({ embeds: [embed] }).catch(msgErrorHandler);
     } else {
       const btnUpgrade = new ButtonBuilder().setCustomId("btn-tree-btnUpgrade").setLabel("Upgrade Tree").setStyle("Primary");
       const actionRow = new ActionRowBuilder().addComponents(btnUpgrade);
