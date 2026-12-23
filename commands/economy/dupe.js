@@ -169,7 +169,7 @@ module.exports = {
 
           if ((await manageUserMoney(client, message, "+", money)) === null) return;
 
-          embed.setColor(0x33ff33).setTitle("✅ Ultimate Dupe Completed").setDescription(`"You successfully did the dupe and got **${money}$**"`);
+          embed.setColor(0x33ff33).setTitle("✅ Ultimate Dupe Completed").setDescription(`You successfully did the dupe and got **${money}$**`);
 
           sentMessage.edit({ embeds: [embed] }).catch(msgErrorHandler);
           return;

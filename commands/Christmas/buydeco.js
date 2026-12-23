@@ -59,7 +59,7 @@ module.exports = {
           return;
         }
 
-        await client.database.query("UPDATE events SET golden_coins = golden_coins - 300, deco_id1 = 1 WHERE server_id = $1 AND user_id = $2", [
+        await client.database.query("UPDATE events SET golden_coins = golden_coins - 300, deco_id1 = true WHERE server_id = $1 AND user_id = $2", [
           message.guildId,
           message.author.id,
         ]);
@@ -77,7 +77,7 @@ module.exports = {
           return;
         }
 
-        await client.database.query("UPDATE events SET golden_coins = golden_coins - 100, deco_id2 = 1 WHERE server_id = $1 AND user_id = $2", [
+        await client.database.query("UPDATE events SET golden_coins = golden_coins - 100, deco_id2 = true WHERE server_id = $1 AND user_id = $2", [
           message.guildId,
           message.author.id,
         ]);
@@ -95,7 +95,7 @@ module.exports = {
           return;
         }
 
-        await client.database.query("UPDATE events SET golden_coins = golden_coins - 50, deco_id3 = 1 WHERE server_id = $1 AND user_id = $2", [message.guildId, message.author.id]);
+        await client.database.query("UPDATE events SET golden_coins = golden_coins - 50, deco_id3 = true WHERE server_id = $1 AND user_id = $2", [message.guildId, message.author.id]);
 
         embed.setColor(0x00ff00).setTitle("✅ Decoration Bought").setDescription("You have bought the **Christmas Balls** for your Christmas tree!");
 
@@ -110,7 +110,7 @@ module.exports = {
           return;
         }
 
-        await client.database.query("UPDATE events SET golden_coins = golden_coins - 50, deco_id4 = 1 WHERE server_id = $1 AND user_id = $2", [message.guildId, message.author.id]);
+        await client.database.query("UPDATE events SET golden_coins = golden_coins - 50, deco_id4 = true WHERE server_id = $1 AND user_id = $2", [message.guildId, message.author.id]);
 
         embed.setColor(0x00ff00).setTitle("✅ Decoration Bought").setDescription("You have bought the **Tree Decorations** for your Christmas tree!");
 
